@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dailyduty - Project Submission Timetable</title>
+<style>
+* { box-sizing: border-box; font-family: "Segoe UI", Arial, sans-serif; margin:0; padding:0; }
+
+/* Body and background */
+body {
+    margin: 0;
+    background: #f3f6fb;
+    color: #333;
+    display: flex;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 220px;
+    background: #2980b9;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 30px;
+    position: sticky;
+    top: 0;
+}
+.sidebar img.logo {
+    width: 80px;
+    height: 80px;
+    margin-bottom: 10px;
+    object-fit: contain;
+}
+.sidebar h2 {
+    color: white;
+    margin-bottom: 30px;
+}
+.sidebar a {
+    text-decoration: none;
+    color: white;
+    padding: 12px 20px;
+    margin: 5px 0;
+    width: 100%;
+    text-align: left;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+.sidebar a:hover {
+    background: #3498db;
+}
+
+/* Main content */
+.main-content {
+    flex: 1;
+    padding: 30px;
+}
+
+/* Timetable Table */
+.timetable-section {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.timetable-section table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.timetable-section th, .timetable-section td {
+    padding: 12px;
+    border: 1px solid #ccc;
+    text-align: left;
+}
+
+.timetable-section th {
+    background: #2980b9;
+    color: white;
+}
+
+.timetable-section tr:hover {
+    background: rgba(41, 128, 185, 0.1);
+}
+
+.timetable-section h1 {
+    margin-bottom: 20px;
+}
+</style>
+</head>
+<body>
+
+<div class="sidebar">
+   <h2>Dashboard</h2>
+   <a href="section page.html">Teacher</a>
+   <a href="worksheet.html">Worksheet</a>
+   <a href="timetable.html">Timetable</a>
+</div>
+
+<div class="main-content">
+    <div class="timetable-section">
+        <h1>Project Submission Timetable</h1>
+        <table>
+            <thead>
+                <tr>
+                    <th>Subject</th>
+                    <th>Project Topic</th>
+                    <th>Deadline</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Computer Network</td>
+                    <td>Network Security Setup</td>
+                    <td>10-Jan-2026</td>
+                </tr>
+                <tr>
+                    <td>Distributing Computing</td>
+                    <td>Parallel Task Management</td>
+                    <td>15-Jan-2026</td>
+                </tr>
+                <tr>
+                    <td>Cloud Computing</td>
+                    <td>Deploying Web Services</td>
+                    <td>20-Jan-2026</td>
+                </tr>
+                <tr>
+                    <td>Data Science</td>
+                    <td>Data Analysis Project</td>
+                    <td>25-Jan-2026</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+</body>
+</html>

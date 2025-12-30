@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teacher Panel</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: "Segoe UI", Arial, sans-serif; }
+
+body { display: flex; min-height: 100vh; background: #f3f6fb; }
+
+/* Sidebar */
+.sidebar {
+    width: 220px;
+    background: #2980b9;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    padding-top: 20px;
+}
+.sidebar h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 22px;
+    transition: background 0.3s;
+
+}
+.sidebar a {
+    color: white;
+    text-decoration: none;
+    padding: 12px 20px;
+    display: block;
+    transition: 0.3s;
+}
+.sidebar a:hover { background: #3498db; }
+
+/* Main Content */
+.main {
+    flex: 1;
+    padding: 30px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Teacher Profile */
+.profile {
+    display: flex;
+    align-items: center;
+    background: white;
+    padding: 15px 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.profile img {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-right: 20px;
+}
+
+.profile div { flex: 1; }
+.profile h3 { font-size: 20px; margin-bottom: 5px; }
+.profile p { font-size: 16px; color: #555; }
+
+/* Homework Post Box (full width) */
+.hwPost {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.hwPost input, .hwPost textarea {
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    width: 100%;
+}
+
+.hwPost button {
+    padding: 10px;
+    width: 150px;
+    border: none;
+    border-radius: 6px;
+    background: #2980b9;
+    color: white;
+    cursor: pointer;
+}
+.hwPost button:hover { background: #3498db; }
+
+/* Homework List Boxes (full width, stacked) */
+.hwBox {
+    background: white;
+    padding: 15px 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.hwBox h4 { margin-bottom: 5px; font-size: 18px; }
+.hwBox p { color: #555; font-size: 14px; }
+
+/* Responsive */
+@media (max-width: 768px) {
+    body { flex-direction: column; }
+    .sidebar { width: 100%; flex-direction: row; justify-content: space-around; }
+    .sidebar a { padding: 10px; }
+    .main { padding: 15px; }
+}
+</style>
+</head>
+<body>
+
+<!-- Sidebar -->
+<div class="sidebar">
+    <h2>Dashboard</h2>
+    <a href="teacher_post.html">Post Project</a>
+    <a href="response.html">Responses</a>
+        <a href="chat.html">Chat box</a>
+</div>
+
+<!-- Main Content -->
+<div class="main">
+
+    <!-- Teacher Profile -->
+    <div class="profile">
+        <img src="https://randomuser.me/api/portraits/women/65.jpg" alt="Teacher">
+        <div>
+            <h3>Manochithra</h3>
+            <p>Computer Networks</p>
+        </div>
+    </div>
+
+    <!-- Homework Post Box -->
+    <div class="hwPost">
+        <input id="title" placeholder="Project Title">
+        <textarea id="text" placeholder="Project Details"></textarea>
+        <button onclick="postHW()">Post Project</button>
+    </div>
+
+    <!-- Homework List -->
+    <div class="hwList" id="list"></div>
+
+</div>
+
+<script>
+function postHW() {
+    const title = document.getElementById('title').value.trim();
+    const text = document.getElementById('text').value.trim();
+
+    if (!title || !text) {
+        alert('Please enter both title and details.');
+        return;
+    }
+
+    
+    let assignments = JSON.parse(localStorage.getItem("assignments")) || [];
+
+    
+    assignments.push({
+        title: title,
+        text: text,
+        teacher: "Manochithra",  
+        responses: []
+    });
+
+   
+    localStorage.setItem("assignments", JSON.stringify(assignments));
+
+    
+    const hwBox = document.createElement('div');
+    hwBox.classList.add('hwBox');
+    hwBox.innerHTML = `<h4>${title}</h4><p>${text}</p>`;
+    document.getElementById('list').appendChild(hwBox);
+
+
+    document.getElementById('title').value = '';
+    document.getElementById('text').value = '';
+
+    alert("Project posted successfully!");
+}
+</script>
+
+</body>
+</html>

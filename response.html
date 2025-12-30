@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teacher Panel</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: "Segoe UI", Arial, sans-serif; }
+
+body { display: flex; min-height: 100vh; background: #f3f6fb; }
+
+/* Sidebar */
+.sidebar {
+    width: 220px;
+    background: #2980b9;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    padding-top: 20px;
+}
+
+.sidebar h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 22px;
+    color: white;
+}
+
+.sidebar a {
+    color: white;
+    text-decoration: none;
+    padding: 12px 20px;
+    display: block;
+    transition: 0.3s;
+}
+
+.sidebar a:hover { background: #3498db; }
+
+/* Main Content */
+.main {
+    flex: 1;
+    padding: 30px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Teacher Profile */
+.profile {
+    display: flex;
+    align-items: center;
+    background: white;
+    padding: 15px 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.profile img {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-right: 20px;
+}
+
+.profile div { flex: 1; }
+.profile h3 { font-size: 20px; margin-bottom: 5px; }
+.profile p { font-size: 16px; color: #555; }
+
+/* Homework Box (full width) */
+.hwBox {
+    background: white;
+    padding: 15px 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.hwBox h4 { margin-bottom: 8px; font-size: 18px; }
+.hwBox p { margin-bottom: 8px; color: #555; }
+
+/* Student Responses */
+.response {
+    background: #eef;
+    padding: 8px;
+    margin-top: 5px;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.response b { font-weight: bold; }
+
+/* Responsive */
+@media (max-width: 768px) {
+    body { flex-direction: column; }
+    .sidebar { width: 100%; flex-direction: row; justify-content: space-around; }
+    .sidebar a { padding: 10px; }
+    .main { padding: 15px; }
+}
+</style>
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>Dashboard</h2>
+    <a href="teacher_post.html">Post Project</a>
+    <a href="response.html">Responses</a>
+    <a href="chat.html">Chat Box</a>
+</div>
+
+<div class="main">
+
+    <!-- Teacher Profile -->
+    <div class="profile">
+        <img src="https://randomuser.me/api/portraits/women/65.jpg" alt="Teacher">
+        <div>
+            <h3>Manochithra</h3>
+            <p>Computer Network</p>
+        </div>
+    </div>
+
+    <!-- Homework List -->
+    <div class="hwList" id="list"></div>
+
+</div>
+
+<script>
+let assignments = JSON.parse(localStorage.getItem("assignments")) || [];
+
+// Render all homework and responses
+function render() {
+    const list = document.getElementById("list");
+    list.innerHTML = "";
+
+    assignments.forEach(hw => {
+        const box = document.createElement("div");
+        box.className = "hwBox";
+
+        let responsesHTML = '';
+        if (hw.responses && hw.responses.length > 0) {
+            hw.responses.forEach(r => {
+                responsesHTML += `<div class="response"><b>${r.student}:</b> ${r.text}</div>`;
+            });
+        } else {
+            responsesHTML = '<p>No responses yet</p>';
+        }
+
+        box.innerHTML = `
+            <h4>${hw.title}</h4>
+            <p>${hw.text}</p>
+            <b>Responses:</b>
+            ${responsesHTML}
+        `;
+        list.appendChild(box);
+    });
+}
+
+render();
+</script>
+
+</body>
+</html>

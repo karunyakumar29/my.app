@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teacher Chat</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: "Segoe UI", Arial, sans-serif; }
+
+/* BODY LAYOUT */
+body {
+    display: flex;
+    height: 100vh;
+    background: #f3f6fb;
+}
+
+/* ===== SIDEBAR ===== */
+.sidebar {
+    width: 220px;
+    background: #2980b9;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    padding-top: 20px;
+}
+.sidebar h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 22px;
+}
+.sidebar a {
+    color: white;
+    text-decoration: none;
+    padding: 12px 20px;
+    display: block;
+    transition: 0.3s;
+}
+.sidebar a:hover {
+    background: #3498db;
+}
+
+/* ===== CHAT AREA ===== */
+.chatWrapper {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Chat Container */
+.chatContainer {
+    width: 360px;
+    height: 600px;
+    background: white;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+}
+
+/* Header */
+.chatHeader {
+    background: #2980b9;
+    color: white;
+    padding: 12px;
+    font-weight: bold;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Messages */
+.chatMessages {
+    flex: 1;
+    padding: 10px;
+    overflow-y: auto;
+    background: #e5ddd5;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Message bubbles */
+.message {
+    padding: 8px 12px;
+    margin: 5px 0;
+    border-radius: 18px;
+    max-width: 70%;
+    word-wrap: break-word;
+}
+
+.student {
+    background: #fff;
+    align-self: flex-start;
+}
+
+.teacher {
+    background: #dcf8c6;
+    align-self: flex-end;
+}
+
+/* Input */
+.chatInput {
+    display: flex;
+    border-top: 1px solid #ccc;
+}
+
+.chatInput input {
+    flex: 1;
+    padding: 10px;
+    border: none;
+    outline: none;
+}
+
+.chatInput button {
+    padding: 10px 15px;
+    background: #2980b9;
+    border: none;
+    color: white;
+    cursor: pointer;
+}
+
+.chatInput button:hover {
+    background: #3498db;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    body { flex-direction: column; }
+    .sidebar { width: 100%; flex-direction: row; justify-content: space-around; }
+    .chatWrapper { padding: 10px; }
+}
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+    <h2>Dashboard</h2>
+    <a href="section page.html">Teachers</a>
+    <a href="worksheet.html">Worksheet</a>
+    <a href="timetable.html">Timebtabe</a>
+    <a href="schat.html">Chat box</a>
+</div>
+
+<!-- CHAT AREA -->
+<div class="chatWrapper">
+    <div class="chatContainer">
+
+        <div class="chatHeader">
+            <div>Mano</div>
+            <span onclick="window.history.back()">&#10005;</span>
+        </div>
+
+        <div class="chatMessages" id="chatMessages"></div>
+
+        <div class="chatInput">
+            <input type="text" id="reply" placeholder="Type a reply...">
+            <button onclick="send()">Send</button>
+        </div>
+
+    </div>
+</div>
+
+<script>
+let chats = JSON.parse(localStorage.getItem("chatMessages")) || [];
+const chatMessages = document.getElementById("chatMessages");
+
+function render(){
+    chatMessages.innerHTML = "";
+    chats.forEach(m=>{
+        const div = document.createElement("div");
+        div.className = "message " + (m.from === "teacher" ? "teacher" : "student");
+        div.innerText = m.text;
+        chatMessages.appendChild(div);
+    });
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+}
+render();
+
+function send(){
+    const input = document.getElementById("reply");
+    const text = input.value.trim();
+    if(!text) return;
+
+    chats.push({ from:"teacher", text });
+    localStorage.setItem("chatMessages", JSON.stringify(chats));
+    input.value = "";
+    render();
+}
+
+// auto-refresh chat messages
+setInterval(()=>{
+    chats = JSON.parse(localStorage.getItem("chatMessages")) || [];
+    render();
+},1000);
+</script>
+
+</body>
+</html>
